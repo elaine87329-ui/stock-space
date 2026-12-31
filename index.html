@@ -715,6 +715,236 @@
 • 短線紀律：華邦電(2344)、亞翔(6139) 嚴守 2–3% 停損，絕不追漲停。`;
 
     // ==============================================
+    
+    // ==============================================
+    // 1.5 內建台股上市櫃常用個股資料庫 (支援全域搜尋)
+    // 格式: [代號, 名稱, 市場, 族群, 題材陣列]
+    // ==============================================
+    const TW_STOCK_DB = [
+      ['2330','台積電','上市','半導體',['晶圓代工','先進製程','CoWoS']],
+      ['2317','鴻海','上市','AI 伺服器',['GB200','電動車','蘋概股']],
+      ['2454','聯發科','上市','半導體',['IC設計龍頭','邊緣AI','手機旗艦晶片']],
+      ['2308','台達電','上市','AI 伺服器',['電源供應器','液冷散熱','儲能']],
+      ['2382','廣達','上市','AI 伺服器',['GB200','雲端伺服器','筆電代工']],
+      ['2303','聯電','上市','半導體',['成熟製程','車用電子','高殖利率']],
+      ['3711','日月光投控','上市','半導體',['封測龍頭','CoWoS先進封裝','AI晶片']],
+      ['2881','富邦金','上市','金融保險',['金控龍頭','高股息','壽險']],
+      ['2882','國泰金','上市','金融保險',['壽險龍頭','資產題材','金融股']],
+      ['2891','中信金','上市','金融保險',['消金龍頭','高殖利率','金融股']],
+      ['2886','兆豐金','上市','金融保險',['官股金控','高股息','美元資產']],
+      ['2884','玉山金','上市','金融保險',['財富管理','數位金融','金融股']],
+      ['2892','第一金','上市','金融保險',['官股金控','存股族','金融股']],
+      ['2885','元大金','上市','金融保險',['券商龍頭','ETF受惠','金融股']],
+      ['2880','華南金','上市','金融保險',['官股金控','金融股']],
+      ['2887','台新金','上市','金融保險',['金融股','消金']],
+      ['2890','永豐金','上市','金融保險',['金融股','綠能融資']],
+      ['2883','凱基金','上市','金融保險',['金融股','壽險']],
+      ['2888','新光金','上市','金融保險',['金融股','壽險']],
+      ['2801','彰銀','上市','金融保險',['官股銀行','金融股']],
+      ['5880','合庫金','上市','金融保險',['官股金控','存股族']],
+      ['2345','智邦','上市','AI 伺服器',['800G交換器','AI資料中心','白牌網通']],
+      ['3017','奇鋐','上市','AI 伺服器',['水冷散熱','AI伺服器','3D VC']],
+      ['3324','雙鴻','上櫃','AI 伺服器',['水冷散熱','AI伺服器','GB200供應鏈']],
+      ['3231','緯創','上市','AI 伺服器',['AI伺服器','輝達供應鏈','GPU基板']],
+      ['6669','緯穎','上市','AI 伺服器',['ASIC伺服器','雲端資料中心','高價股']],
+      ['2356','英業達','上市','AI 伺服器',['AI伺服器','筆電代工','輝達供應鏈']],
+      ['2376','技嘉','上市','AI 伺服器',['AI伺服器','顯卡','主機板']],
+      ['2377','微星','上市','AI 伺服器',['電競筆電','顯卡','AI PC']],
+      ['2357','華碩','上市','AI 伺服器',['AI PC','主機板','顯卡']],
+      ['2353','宏碁','上市','AI 伺服器',['AI PC','筆電']],
+      ['2324','仁寶','上市','AI 伺服器',['筆電代工','伺服器','車用']],
+      ['2486','一詮','上市','半導體',['均熱片','先進封裝','AI散熱','導線架']],
+      ['3037','欣興','上市','PCB',['ABF載板','AI伺服器','CoWoS載板']],
+      ['3189','景碩','上市','PCB',['ABF載板','BT載板']],
+      ['8046','南電','上市','PCB',['ABF載板','網通載板']],
+      ['2368','金像電','上市','PCB',['AI伺服器板','交換器PCB']],
+      ['2383','台光電','上市','PCB',['銅箔基板CCL','AI伺服器','800G']],
+      ['6274','台燿','上櫃','PCB',['銅箔基板CCL','高速傳輸']],
+      ['6213','聯茂','上市','PCB',['銅箔基板CCL','伺服器板']],
+      ['5439','高技','上櫃','PCB',['AI伺服器板','高層數PCB','車用電子']],
+      ['2367','燿華','上市','PCB',['低軌衛星','HDI板','車用PCB']],
+      ['2313','華通','上市','PCB',['低軌衛星','HDI板','蘋概股']],
+      ['3044','健鼎','上市','PCB',['記憶體板','伺服器板','車用']],
+      ['6191','精成科','上市','PCB',['PCB','EMS']],
+      ['4958','臻鼎-KY','上市','PCB',['軟板龍頭','蘋概股','ABF']],
+      ['2327','國巨','上市','被動元件',['高階被動元件','車用電子','AI電源']],
+      ['2492','華新科','上市','被動元件',['MLCC','晶片電阻']],
+      ['3026','禾伸堂','上市','被動元件',['MLCC','車用電子']],
+      ['2472','立隆電','上市','被動元件',['鋁質電容','車用','伺服器']],
+      ['6284','佳邦','上櫃','被動元件',['保護元件','天線','車用']],
+      ['6101','寬魚國際','上櫃','文創娛樂',['影視','演唱會']],
+      ['6811','宏碁資訊','上櫃','資安',['資安防禦','雲端服務','AI應用']],
+      ['6214','精誠','上市','資安',['系統整合','雲端資安','企業軟體']],
+      ['6690','安碁資訊','上櫃','資安',['SOC資安監控','資安龍頭']],
+      ['6752','叡揚','上櫃','資安',['企業軟體','AI知識管理','資安']],
+      ['4953','緯致','上櫃','資安',['資安防禦','企業雲端','軟體服務']],
+      ['3029','零壹','上市','資安',['資安代理','雲端運算','AI軟體']],
+      ['2453','凌群','上市','資安',['系統整合','資安','機器人']],
+      ['2468','華經','上市','資安',['系統整合','雲端']],
+      ['6112','邁達特','上市','資安',['雲端服務','資安','AI應用']],
+      ['4979','華星光','上櫃','光通訊',['CPO矽光子','800G光收發','AI網通']],
+      ['3363','上詮','上櫃','光通訊',['CPO矽光子','光纖連接器','台積電概念']],
+      ['3163','波若威','上櫃','光通訊',['CPO矽光子','光纖被動元件']],
+      ['3081','聯亞','上櫃','光通訊',['磊晶','矽光子','800G']],
+      ['3450','聯鈞','上市','光通訊',['光通訊封裝','雷射二極體','AI資料中心']],
+      ['6442','光聖','上市','光通訊',['光被動元件','資料中心','美系CSP']],
+      ['4908','前鼎','上櫃','光通訊',['光收發模組','高速傳輸']],
+      ['3234','光環','上櫃','光通訊',['光通訊主動元件']],
+      ['2344','華邦電','上市','半導體',['利基型記憶體','NOR Flash','車用記憶體']],
+      ['2408','南亞科','上市','半導體',['DRAM','記憶體報價']],
+      ['3006','晶豪科','上市','半導體',['利基型DRAM','記憶體IC']],
+      ['8299','群聯','上櫃','半導體',['NAND Flash控制IC','AI邊緣運算']],
+      ['3260','威剛','上櫃','半導體',['記憶體模組','DRAM']],
+      ['4967','十銓','上市','半導體',['記憶體模組','AI伺服器']],
+      ['3529','力旺','上櫃','半導體',['矽智財IP','PQC後量子密碼','先進製程']],
+      ['3443','創意','上市','半導體',['ASIC設計','矽智財IP','CoWoS']],
+      ['3661','世芯-KY','上市','半導體',['ASIC設計','雲端AI晶片']],
+      ['3035','智原','上市','半導體',['ASIC設計','矽智財IP']],
+      ['6643','M31','上櫃','半導體',['矽智財IP','先進製程']],
+      ['6533','晶心科','上市','半導體',['RISC-V','矽智財IP']],
+      ['2379','瑞昱','上市','半導體',['網通IC','Wi-Fi 7','車用乙太網']],
+      ['3034','聯詠','上市','半導體',['驅動IC','高殖利率','低基期防禦']],
+      ['2449','京元電子','上市','半導體',['AI晶片測試','CoWoS封測']],
+      ['6239','力成','上市','半導體',['記憶體封測','HBM概念']],
+      ['2441','超豐','上市','半導體',['封裝測試','邏輯IC']],
+      ['6147','頎邦','上櫃','半導體',['驅動IC封測','金凸塊']],
+      ['3131','弘塑','上櫃','半導體',['CoWoS設備','濕製程設備']],
+      ['3583','辛耘','上市','半導體',['CoWoS設備','濕製程','再生晶圓']],
+      ['6187','萬潤','上櫃','半導體',['CoWoS點膠設備','先進封裝']],
+      ['5443','均豪','上櫃','半導體',['先進封裝設備','檢測設備']],
+      ['6640','均華','上櫃','半導體',['CoWoS晶粒挑揀機','先進封裝']],
+      ['1560','中砂','上市','半導體',['鑽石碟','先進製程','再生晶圓']],
+      ['6139','亞翔','上市','廠務工程',['先進製程廠務','無塵室工程','高在手訂單']],
+      ['2404','漢唐','上市','廠務工程',['無塵室龍頭','台積電建廠']],
+      ['5536','聖暉*','上櫃','廠務工程',['無塵室機電','高殖利率']],
+      ['6691','洋基工程','上市','廠務工程',['無塵室工程','AI資料中心']],
+      ['6196','帆宣','上市','廠務工程',['廠務系統','半導體設備代工']],
+      ['1519','華城','上市','重電綠能',['變壓器龍頭','美國電網','強韌電網']],
+      ['1513','中興電','上市','重電綠能',['GIS開關','強韌電網','氫能']],
+      ['1504','東元','上市','重電綠能',['馬達','綠能工程','機器人']],
+      ['1503','士電','上市','重電綠能',['變壓器','強韌電網','充電樁']],
+      ['1514','亞力','上市','重電綠能',['配電盤','半導體電力']],
+      ['6443','元晶','上市','光電業',['太陽能模組','綠能電廠','政策概念']],
+      ['3576','聯合再生','上市','光電業',['太陽能','儲能']],
+      ['6477','安集','上市','光電業',['太陽能模組','電廠']],
+      ['3481','群創','上市','光電業',['面板','扇出型面板級封裝FOPLP']],
+      ['2409','友達','上市','光電業',['面板','Micro LED','車用顯示']],
+      ['2374','佳能','上市','光電業',['光學鏡頭','AI機器視覺','機器人']],
+      ['3008','大立光','上市','光電業',['光學鏡頭龍頭','蘋概股']],
+      ['3406','玉晶光','上市','光電業',['光學鏡頭','MR/VR']],
+      ['3105','穩懋','上櫃','半導體',['PA功率放大器','Wi-Fi 7','砷化鎵']],
+      ['2455','全新','上市','半導體',['磊晶','光通訊','PA']],
+      ['8086','宏捷科','上櫃','半導體',['PA功率放大器','射頻元件']],
+      ['2465','麗臺','上市','AI 伺服器',['輝達顯卡','AI工作站','水冷']],
+      ['3036','文曄','上市','半導體',['IC通路龍頭','併購Future']],
+      ['3702','大聯大','上市','半導體',['IC通路龍頭','高殖利率']],
+      ['2603','長榮','上市','航運',['貨櫃三雄','高股息','紅海題材']],
+      ['2609','陽明','上市','航運',['貨櫃三雄','高殖利率']],
+      ['2615','萬海','上市','航運',['貨櫃三雄','近洋航線']],
+      ['2618','長榮航','上市','航運',['航空客運','貨運']],
+      ['2610','華航','上市','航運',['航空客運','貨運']],
+      ['2002','中鋼','上市','傳產原物料',['鋼鐵龍頭','基礎建設']],
+      ['1301','台塑','上市','傳產原物料',['塑化龍頭']],
+      ['1303','南亞','上市','傳產原物料',['電子材料','CCL','塑化']],
+      ['1326','台化','上市','傳產原物料',['塑化','芳香烴']],
+      ['1101','台泥','上市','傳產原物料',['水泥龍頭','儲能綠能']],
+      ['1216','統一','上市','食品零售',['食品龍頭','超商通路']],
+      ['2912','統一超','上市','食品零售',['零售龍頭','内需防禦']],
+      ['2412','中華電','上市','電信網通',['電信龍頭','防禦存股']],
+      ['3045','台灣大','上市','電信網通',['電信三雄','高股息']],
+      ['4904','遠傳','上市','電信網通',['電信三雄','數位轉型']],
+      ['2395','研華','上市','工業電腦',['IPC龍頭','邊緣AI','機器人']],
+      ['2049','上銀','上市','機器人自動化',['滾珠螺桿','機器人關節']],
+      ['4510','高鋒','上市','機器人自動化',['工具機','CoWoS檢測']],
+      ['2359','所羅門','上市','機器人自動化',['AI機器視覺','輝達機器人']],
+      ['8374','羅昇','上市','機器人自動化',['自動化控制','機器人']],
+      ['6188','廣明','上櫃','機器人自動化',['達明機器人','儲存裝置']],
+      ['1597','直得','上市','機器人自動化',['微型線性滑軌','機器人']],
+      ['2493','揚博','上市','PCB',['PCB設備','半導體材料']],
+      ['3532','台勝科','上市','半導體',['矽晶圓','12吋晶圓']],
+      ['5483','中美晶','上櫃','半導體',['矽晶圓','太陽能','環球晶母公司']],
+      ['6488','環球晶','上櫃','半導體',['矽晶圓大廠','美國設廠']],
+      ['6121','新普','上櫃','電池模組',['BBU備援電池','筆電電池']],
+      ['3211','順達','上櫃','電池模組',['BBU備援電池','AI資料中心']],
+      ['3323','加百裕','上櫃','電池模組',['BBU備援電池','儲能']],
+      ['4931','新盛力','上櫃','電池模組',['BBU備援電池','電動工具']],
+      ['2467','志聖','上市','半導體',['CoWoS烘烤設備','先進封裝','G2C聯盟']],
+      ['8064','東捷','上櫃','半導體',['雷射設備','先進封裝','面板']],
+      ['8240','華宏','上櫃','光電業',['光學膜','散熱材料']],
+      ['3016','嘉晶','上市','半導體',['磊晶','第三代半導體']],
+      ['2312','金寶','上市','AI 伺服器',['低軌衛星','伺服器代工']],
+      ['3533','嘉澤','上市','AI 伺服器',['CPU插槽','高速連接器']],
+      ['2059','川湖','上市','AI 伺服器',['伺服器導軌龍頭','GB200']],
+      ['6290','良維','上櫃','AI 伺服器',['AI伺服器電源線','大電流線材']],
+      ['6805','富世達','上市','AI 伺服器',['水冷快接頭','摺疊軸承']],
+      ['3653','健策','上市','AI 伺服器',['AI均熱片龍頭','ILM扣件']],
+      ['6127','九豪','上櫃','被動元件',['氧化鋁陶瓷基板','晶片電阻']],
+      ['6830','汎銓','上市','半導體',['材料分析MA','CPO檢測']],
+      ['3587','閎康','上櫃','半導體',['檢測分析','先進製程']],
+      ['3289','宜特','上櫃','半導體',['可靠度驗證','AI晶片']],
+      ['0050','元大台灣50','上市','ETF',['市值型ETF','權值股']],
+      ['0056','元大高股息','上市','ETF',['高股息ETF','季配息']],
+      ['00878','國泰永續高股息','上市','ETF',['高股息ETF','ESG']],
+      ['00919','群益台灣精選高息','上市','ETF',['高股息ETF','季配息']],
+      ['00929','復華台灣科技優息','上市','ETF',['科技高股息','月配息']],
+      ['00631L','元大台灣50正2','上市','ETF',['槓桿型ETF','大盤正2']],
+      ['00685L','群益臺灣加權正2','上市','ETF',['槓桿型ETF','大盤正2']]
+    ];
+
+    function findInDirectoryOrFeatured(symbol) {
+      const sym = String(symbol || '').trim().toUpperCase();
+      const featured = getAllStocks().find(s => s.symbol === sym);
+      if (featured) return { ...featured, isFeatured: true };
+      const row = TW_STOCK_DB.find(r => r[0] === sym);
+      if (!row) return null;
+      return {
+        symbol: row[0],
+        name: row[1],
+        market: row[2],
+        sector: row[3],
+        themes: row[4] || [],
+        isFeatured: false,
+        strategy: 'all',
+        price: null,
+        changePct: 0,
+        chipPoints: 0, techPoints: 0, themePoints: 0, stratAdj: 0,
+        reason: '來自內建台股資料庫（非今日精選策略標的），可查看外部即時看盤、加入觀察或寫筆記。',
+        fund: {
+          cap: `${row[2]} · ${row[3]}`,
+          revYoY: '點下方查即時', gm: '—', opm: '—', eps4q: '—', pe: '—',
+          summary: `${row[1]}（${row[0]}），主要題材：${(row[4]||[]).join('、')}。`
+        }
+      };
+    }
+
+    function searchAllDirectory(q) {
+      const query = String(q || '').trim().toLowerCase();
+      if (!query) return [];
+      const results = [];
+      const seen = new Set();
+
+      // 1. 先搜今日精選與自訂標的
+      getAllStocks().forEach(s => {
+        const hay = `${s.symbol} ${s.name} ${s.sector} ${(s.themes||[]).join(' ')}`.toLowerCase();
+        if (hay.includes(query)) {
+          seen.add(s.symbol);
+          results.push({ symbol: s.symbol, name: s.name, market: s.market||'上市', sector: s.sector, themes: s.themes||[], isFeatured: true, price: s.price, changePct: s.changePct });
+        }
+      });
+
+      // 2. 再搜內建全部台股清單 TW_STOCK_DB
+      TW_STOCK_DB.forEach(row => {
+        if (seen.has(row[0])) return;
+        const hay = `${row[0]} ${row[1]} ${row[3]} ${(row[4]||[]).join(' ')}`.toLowerCase();
+        if (hay.includes(query)) {
+          seen.add(row[0]);
+          results.push({ symbol: row[0], name: row[1], market: row[2], sector: row[3], themes: row[4]||[], isFeatured: false, price: null, changePct: null });
+        }
+      });
+      return results.slice(0, 15);
+    }
+
+    // ==============================================
     // 2. 狀態與 localStorage
     // ==============================================
     const KEYS = {
@@ -1028,60 +1258,90 @@
     }
 
     window.openDrawer = function(symbol) {
-      const s = getAllStocks().find(x => x.symbol === symbol); if (!s) return;
-      state.selectedSymbol = symbol;
-      const core = calcCore(s);
+      const s = findInDirectoryOrFeatured(symbol); if (!s) { showToast('查無此代號：' + symbol); return; }
+      state.selectedSymbol = s.symbol;
+      const isF = !!s.isFeatured;
+      const core = isF ? calcCore(s) : 0;
+
       document.getElementById('drawerName').textContent = s.name;
       document.getElementById('drawerSymbol').textContent = s.symbol;
       document.getElementById('drawerMarket').textContent = s.market || '上市';
       document.getElementById('drawerSector').textContent = s.sector;
-      document.getElementById('drawerScoreLine').textContent = `核心分 ${core}（${getGrade(core)}）｜ ${STRATEGY_META[s.strategy]?.label||''}調整 ${s.stratAdj>=0?'+':''}${s.stratAdj}`;
-      document.getElementById('drawerPrice').textContent = Number(s.price).toFixed(s.price >= 100 ? 1 : 2);
-      const chEl = document.getElementById('drawerChange');
-      chEl.textContent = `${s.changePct>0?'+':''}${Number(s.changePct).toFixed(2)}%`;
-      chEl.className = `text-sm font-bold tabular-nums ml-2 ${getTrendClass(s.changePct)}`;
+      document.getElementById('drawerScoreLine').textContent = isF
+        ? `核心分 ${core}（${getGrade(core)}）｜ ${STRATEGY_META[s.strategy]?.label||''}調整 ${s.stratAdj>=0?'+':''}${s.stratAdj}`
+        : `台股資料庫查詢｜非今日策略精選（可加入觀察與寫筆記）`;
 
-      // 個股基本卡
-      const f = s.fund || { cap: '—', revYoY: '—', cumRevYoY: '—', gm: '—', opm: '—', eps4q: '—', pe: '—', pos: '—', summary: s.reason || '' };
+      const priceEl = document.getElementById('drawerPrice');
+      const chEl = document.getElementById('drawerChange');
+      if (isF && s.price !== null) {
+        priceEl.textContent = Number(s.price).toFixed(s.price >= 100 ? 1 : 2);
+        chEl.textContent = `${s.changePct>0?'+':''}${Number(s.changePct).toFixed(2)}%`;
+        chEl.className = `text-sm font-bold tabular-nums ml-2 ${getTrendClass(s.changePct)}`;
+      } else {
+        priceEl.textContent = '即時';
+        chEl.textContent = '點下方外部看盤';
+        chEl.className = 'text-xs font-medium text-slate-400 ml-2';
+      }
+
+      // 個股基本卡 + 一鍵跳轉外部真實報價/K線
+      const f = s.fund || { cap: '—', revYoY: '—', gm: '—', opm: '—', eps4q: '—', pe: '—', summary: s.reason || '' };
+      const yahooSym = s.market === '上櫃' ? `${s.symbol}.TWO` : `${s.symbol}.TW`;
+      const extLinksHtml = `
+        <div class="grid grid-cols-3 gap-1.5 pt-1">
+          <a href="https://tw.stock.yahoo.com/quote/${yahooSym}" target="_blank" rel="noopener" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold text-center bg-purple-600/10 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30 hover:bg-purple-600/20 transition">Yahoo 股市 ↗</a>
+          <a href="https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=${s.symbol}" target="_blank" rel="noopener" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold text-center bg-blue-600/10 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30 hover:bg-blue-600/20 transition">Goodinfo ↗</a>
+          <a href="https://tw.tradingview.com/chart/?symbol=TWSE:${s.symbol}" target="_blank" rel="noopener" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold text-center bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:opacity-90 transition">TradingView ↗</a>
+        </div>`;
+
       document.getElementById('drawerFundamentalCard').innerHTML = `
         <div class="flex items-center justify-between">
           <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200">個股基本卡</h4>
           <span class="text-[10px] px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">${f.cap}</span>
         </div>
         <div class="flex flex-wrap gap-1">${(s.themes||[]).map(t=>`<span class="px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 text-[10px] font-medium">#${t}</span>`).join('')}</div>
-        <div class="grid grid-cols-3 gap-2 text-center tabular-nums">
+        ${isF ? `<div class="grid grid-cols-3 gap-2 text-center tabular-nums">
           <div class="p-2 rounded-xl bg-white dark:bg-slate-800/80"><div class="text-[10px] text-slate-400">月營收 YoY</div><div class="text-xs font-bold mt-0.5">${f.revYoY}</div></div>
           <div class="p-2 rounded-xl bg-white dark:bg-slate-800/80"><div class="text-[10px] text-slate-400">毛利率 / 營益率</div><div class="text-xs font-bold mt-0.5">${f.gm} / ${f.opm}</div></div>
           <div class="p-2 rounded-xl bg-white dark:bg-slate-800/80"><div class="text-[10px] text-slate-400">近4季EPS / PE</div><div class="text-xs font-bold mt-0.5">${f.eps4q} / ${f.pe}</div></div>
-        </div>
-        <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed"><strong>業務亮點：</strong>${f.summary}</p>`;
+        </div>` : ''}
+        <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed"><strong>業務／題材：</strong>${f.summary}</p>
+        ${extLinksHtml}`;
 
-      const pA = s.planA || {}, pB = s.planB || {};
-      document.getElementById('drawerPlansContainer').innerHTML = `
-        <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-100 dark:border-rose-500/20 text-xs tabular-nums">
-          <div class="font-bold text-rose-700 dark:text-rose-300">${pA.title||'A 回測進場'}</div>
-          <div class="mt-0.5">進場 <strong>${pA.entry||'-'}</strong> · 停損 <strong class="text-emerald-600">${pA.stop||'-'}</strong> · 賣出 <strong>${pA.target||'-'}</strong></div>
-        </div>
-        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs tabular-nums">
-          <div class="font-bold">${pB.title||'B 突破試單'}</div>
-          <div class="mt-0.5">觸發 <strong>${pB.trigger||'-'}</strong> · 停損 <strong>${pB.stop||'-'}</strong> · 上限 <strong>${pB.chaseMax||'-'}</strong></div>
-        </div>`;
+      if (isF) {
+        const pA = s.planA || {}, pB = s.planB || {};
+        document.getElementById('drawerPlansContainer').innerHTML = `
+          <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-100 dark:border-rose-500/20 text-xs tabular-nums">
+            <div class="font-bold text-rose-700 dark:text-rose-300">${pA.title||'A 回測進場'}</div>
+            <div class="mt-0.5">進場 <strong>${pA.entry||'-'}</strong> · 停損 <strong class="text-emerald-600">${pA.stop||'-'}</strong> · 賣出 <strong>${pA.target||'-'}</strong></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs tabular-nums">
+            <div class="font-bold">${pB.title||'B 突破試單'}</div>
+            <div class="mt-0.5">觸發 <strong>${pB.trigger||'-'}</strong> · 停損 <strong>${pB.stop||'-'}</strong> · 上限 <strong>${pB.chaseMax||'-'}</strong></div>
+          </div>`;
+        document.getElementById('instSummaryRow').innerHTML = `
+          <div>外資 <strong class="${getTrendClass(s.foreign)}">${formatSigned(s.foreign)}</strong></div>
+          <div>投信 <strong class="${getTrendClass(s.trust)}">${formatSigned(s.trust)}</strong></div>
+          <div>自營 <strong class="${getTrendClass(s.dealer)}">${formatSigned(s.dealer)}</strong></div>`;
+      } else {
+        document.getElementById('drawerPlansContainer').innerHTML = `
+          <div class="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 text-xs text-slate-600 dark:text-slate-300">
+            此股目前不在今日盤後策略精選中，你可直接點上方「<strong>Yahoo 股市 / Goodinfo / TradingView</strong>」看真實報價與 K 線，或按「<strong>觀察</strong>」加入明日追蹤清單。
+          </div>`;
+        document.getElementById('instSummaryRow').innerHTML = `<div class="col-span-3 text-slate-400">非今日精選標的，請點上方 Goodinfo 查看最新法人明細</div>`;
+      }
 
-      document.getElementById('instSummaryRow').innerHTML = `
-        <div>外資 <strong class="${getTrendClass(s.foreign)}">${formatSigned(s.foreign)}</strong></div>
-        <div>投信 <strong class="${getTrendClass(s.trust)}">${formatSigned(s.trust)}</strong></div>
-        <div>自營 <strong class="${getTrendClass(s.dealer)}">${formatSigned(s.dealer)}</strong></div>`;
-
-      updateDrawerStar(symbol);
-      const note = state.notes[symbol] || {};
+      updateDrawerStar(s.symbol);
+      const note = state.notes[s.symbol] || {};
       document.getElementById('noteEntryPrice').value = note.entryPrice || '';
       document.getElementById('noteTargetPrice').value = note.targetPrice || '';
       document.getElementById('noteStopLoss').value = note.stopLoss || '';
       document.getElementById('noteText').value = note.text || '';
-      document.getElementById('customStockActions').classList.toggle('hidden', !state.customStocks.some(c => c.symbol === symbol));
+      document.getElementById('customStockActions').classList.toggle('hidden', !state.customStocks.some(c => c.symbol === s.symbol));
       document.getElementById('detailOverlay').classList.remove('hidden');
       document.getElementById('detailDrawer').classList.remove('translate-x-full');
-      setTimeout(() => { drawPriceChart(s, state.chartRange); drawInstChart(s); }, 60);
+      if (isF && s.price !== null) {
+        setTimeout(() => { drawPriceChart(s, state.chartRange); drawInstChart(s); }, 60);
+      }
     };
 
     function closeDrawer() {
@@ -1178,11 +1438,37 @@
 
       // 全域個股搜尋
       const gInp = document.getElementById('globalSearchInput'), gDrop = document.getElementById('globalSearchDropdown');
+      gInp.placeholder = '搜尋全部台股代號、名稱或題材 (如 2330, 2486, 1519)...';
       gInp.addEventListener('input', () => {
-        const q = gInp.value.trim().toLowerCase();
+        const q = gInp.value.trim();
         if (!q) { gDrop.classList.add('hidden'); return; }
-        const matches = getAllStocks().filter(s => `${s.symbol} ${s.name} ${s.sector} ${(s.themes||[]).join(' ')}`.toLowerCase().includes(q)).slice(0, 8);
-        gDrop.innerHTML = matches.length ? matches.map(s => `<button onclick="openDrawer('${s.symbol}');document.getElementById('globalSearchDropdown').classList.add('hidden');document.getElementById('globalSearchInput').value='';" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-between text-xs"><div><strong>${s.name}</strong> <span class="text-slate-500 tabular-nums">${s.symbol}</span> <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 ml-1">${s.sector}</span></div><span class="font-bold tabular-nums ${getTrendClass(s.changePct)}">${s.price} (${s.changePct>0?'+':''}${s.changePct.toFixed(2)}%)</span></button>`).join('') : '<div class="p-3 text-xs text-slate-400 text-center">找不到相符個股</div>';
+        const matches = searchAllDirectory(q);
+        const exactSym = /^\d{4,6}[A-Za-z]?$/.test(q.toUpperCase());
+        let html = matches.map(s => `
+          <button onclick="openDrawer('${s.symbol}');document.getElementById('globalSearchDropdown').classList.add('hidden');document.getElementById('globalSearchInput').value='';" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-between text-xs gap-2">
+            <div class="min-w-0 truncate">
+              <strong>${s.name}</strong>
+              <span class="text-slate-500 tabular-nums ml-1">${s.symbol}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 ml-1">${s.sector}</span>
+              ${s.isFeatured ? '<span class="text-[10px] px-1 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 ml-1">今日精選</span>' : ''}
+            </div>
+            ${s.isFeatured && s.price !== null
+              ? `<span class="font-bold tabular-nums shrink-0 ${getTrendClass(s.changePct)}">${s.price} (${s.changePct>0?'+':''}${s.changePct.toFixed(2)}%)</span>`
+              : `<span class="text-[10px] text-blue-600 dark:text-blue-400 font-medium shrink-0">查看基本卡 →</span>`}
+          </button>`).join('');
+        if (!matches.length && exactSym) {
+          const symU = q.toUpperCase();
+          html = `<div class="p-3 text-xs space-y-2">
+            <p class="text-slate-500">內建清單尚未收錄 <strong>${symU}</strong>，可直接開啟外部看盤：</p>
+            <div class="flex gap-1.5">
+              <a href="https://tw.stock.yahoo.com/quote/${symU}.TW" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-purple-600/10 text-purple-700 font-semibold">Yahoo 股市 ↗</a>
+              <a href="https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=${symU}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-blue-600/10 text-blue-700 font-semibold">Goodinfo ↗</a>
+            </div>
+          </div>`;
+        } else if (!matches.length) {
+          html = '<div class="p-3 text-xs text-slate-400 text-center">找不到相符的台股代號或名稱</div>';
+        }
+        gDrop.innerHTML = html;
         gDrop.classList.remove('hidden');
       });
       document.addEventListener('click', e => { if (!gInp.contains(e.target) && !gDrop.contains(e.target)) gDrop.classList.add('hidden'); });
